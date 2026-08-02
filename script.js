@@ -9,21 +9,19 @@ const REASONS = [
   "You remember the little things I mention once, weeks later.",
   "Your terrible taste in [insert inside joke here] and how proud you are of it.",
   "The way everything feels lighter after five minutes with you.",
-  "How you make ordinary Tuesdays feel like an occasion.",
-  "You give the best hugs — the kind that fix a whole bad day.",
+  "How you make ordinary days feel like an occasion.",
+  "You give the best hugs the kind that fix a whole bad day.",
   "How endlessly kind you are, even when no one's watching.",
   "The way your eyes do that thing when you're about to tease me.",
   "You believe in me even on the days I don't believe in myself.",
   "Basically everything. But especially that.",
 ];
 
-/* ✏️ 2. THE GALLERY — captions for each photo. Add more photoN.jpg files
-   to /images and add a matching caption here (or leave blank for none). */
 const PHOTOS = [
-  { src: "images/photo1.jpg",  caption: "one of my favorites" },
+  { src: "images/photo1.jpg",  caption: "Our First Date" },
   { src: "images/photo2.jpg",  caption: "that day" },
-  { src: "images/photo3.jpg",  caption: "us, being us" },
-  { src: "images/photo4.jpg",  caption: "you, mid-laugh" },
+  { src: "images/photo3.jpg",  caption: "Love this one" },
+  { src: "images/photo4.jpg",  caption: "Cute G" },
   { src: "images/photo5.jpg",  caption: "somewhere good" },
   { src: "images/photo6.jpg",  caption: "a good one" },
   { src: "images/photo7.jpg",  caption: "unplanned & perfect" },
@@ -95,6 +93,11 @@ I love you. Happy birthday.`;
   tick();
   const timer = setInterval(tick, 1000);
 })();
+
+/* ---------- Site shell: nav toggle, CTA wiring, and RSVP handling ---------- */
+/* ---------- Site shell: nav toggle, CTA wiring, and RSVP handling ---------- */
+/* This site originally shipped without a header/navigation. The interactive
+   behaviors below were added experimentally; restoring original core logic. */
 
 /* ---------- Flip cards ---------- */
 (function cards(){

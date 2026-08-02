@@ -29,6 +29,33 @@ body{
   overflow-x: hidden;
 }
 
+/* ============ NAV ============ */
+.site-header{ position:fixed; inset:0 0 auto 0; z-index:70; display:flex; justify-content:center; background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.25)); backdrop-filter: blur(6px); }
+.site-nav{ width:100%; max-width:1080px; display:flex; align-items:center; gap:1rem; padding:.8rem 1.5rem; }
+.site-nav .logo{ font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--plum); text-decoration:none; margin-right:auto; }
+.nav-toggle{ display:none; background:none; border: none; font-size:1.25rem; cursor:pointer; }
+.nav-links{ list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
+.nav-links a{ text-decoration:none; padding:.5rem .8rem; border-radius:999px; font-weight:700; color:var(--plum); }
+.nav-links a:hover{ background:rgba(74,37,69,.06); }
+.nav-links a.active{ background:var(--plum); color:var(--cream); }
+
+/* CTA buttons in hero */
+.hero-ctas{ margin-top:1.6rem; display:flex; gap:.8rem; justify-content:center; align-items:center; flex-wrap:wrap; }
+.primary-btn{ background:var(--plum); color:var(--cream); border:none; padding:.9rem 1.2rem; border-radius:999px; cursor:pointer; font-weight:700; }
+.primary-link{ display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.2rem; border-radius:999px; background:var(--gold); color:var(--plum); text-decoration:none; font-weight:700; }
+
+@media (max-width: 720px){
+  .nav-toggle{ display:block; }
+  .nav-links{ display:none; position:absolute; right:1rem; top:56px; flex-direction:column; background:rgba(255,255,255,.9); padding:.6rem; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+  .nav-links.open{ display:flex; }
+}
+
+/* RSVP thanks overlay */
+.rsvp-thanks{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(74,37,69,.6); z-index:120; }
+.rsvp-card{ background: #fff; padding:2rem; border-radius:12px; max-width:420px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.2); }
+.rsvp-card h3{ margin:0 0 .6rem; }
+.rsvp-card button{ margin-top:1rem; padding:.6rem 1rem; border-radius:8px; border:none; background:var(--plum); color:var(--cream); cursor:pointer; }
+
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
 }
@@ -252,13 +279,16 @@ section{
 
 .polaroids{
   display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* larger tiles so photos appear bigger */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2.2rem 1.6rem;
+  align-items: start; /* allow cards to size independently by content */
 }
 
-.poly{
+ .poly{
   background: #fff;
-  padding: .8rem .8rem 2.6rem;
+  /* reduced padding so image can take more space; keep space for caption */
+  padding: .6rem .6rem .9rem;
   border-radius: 6px;
   box-shadow: 0 12px 28px rgba(74,37,69,.14);
   cursor: pointer;
@@ -271,12 +301,20 @@ section{
   animation-delay: var(--d, 0s);
 }
 .poly:hover{ transform: translateY(-6px) rotate(0deg) scale(1.03); box-shadow: 0 20px 36px rgba(74,37,69,.22); z-index: 5; }
+ .poly{
+  display:flex;
+  flex-direction:column;
+  align-items: center; /* center images that are narrower than the card */
+}
+
 .poly img{
-  width:100%;
-  aspect-ratio: 1/1;
-  object-fit: cover;
-  display:block;
-  border-radius: 2px;
+  width: auto;          /* keep original aspect ratio */
+  max-width: 100%;     /* never overflow the card */
+  height: auto;        /* natural height so nothing is cut */
+  display: block;
+  margin: 0 auto;      /* center smaller images */
+  border-radius: 4px;
+  background: #fff;    /* keep a neutral background if image has transparent areas */
 }
 .poly figcaption{
   font-family: var(--script);
@@ -387,3 +425,30 @@ section{
   .count-box{ min-width: 66px; padding: .7rem .3rem .5rem; }
   .count-box span{ font-size: 1.5rem; }
 }
+
+/* ============ NAV ============ */
+.site-header{ position:fixed; inset:0 0 auto 0; z-index:70; display:flex; justify-content:center; background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.25)); backdrop-filter: blur(6px); }
+.site-nav{ width:100%; max-width:1080px; display:flex; align-items:center; gap:1rem; padding:.8rem 1.5rem; }
+.site-nav .logo{ font-family:var(--display); font-weight:700; font-size:1.05rem; color:var(--plum); text-decoration:none; margin-right:auto; }
+.nav-toggle{ display:none; background:none; border: none; font-size:1.25rem; cursor:pointer; }
+.nav-links{ list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
+.nav-links a{ text-decoration:none; padding:.5rem .8rem; border-radius:999px; font-weight:700; color:var(--plum); }
+.nav-links a:hover{ background:rgba(74,37,69,.06); }
+.nav-links a.active{ background:var(--plum); color:var(--cream); }
+
+/* CTA buttons in hero */
+.hero-ctas{ margin-top:1.6rem; display:flex; gap:.8rem; justify-content:center; align-items:center; flex-wrap:wrap; }
+.primary-btn{ background:var(--plum); color:var(--cream); border:none; padding:.9rem 1.2rem; border-radius:999px; cursor:pointer; font-weight:700; }
+.primary-link{ display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.2rem; border-radius:999px; background:var(--gold); color:var(--plum); text-decoration:none; font-weight:700; }
+
+@media (max-width: 720px){
+  .nav-toggle{ display:block; }
+  .nav-links{ display:none; position:absolute; right:1rem; top:56px; flex-direction:column; background:rgba(255,255,255,.9); padding:.6rem; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+  .nav-links.open{ display:flex; }
+}
+
+/* RSVP thanks overlay */
+.rsvp-thanks{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(74,37,69,.6); z-index:120; }
+.rsvp-card{ background: #fff; padding:2rem; border-radius:12px; max-width:420px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.2); }
+.rsvp-card h3{ margin:0 0 .6rem; }
+.rsvp-card button{ margin-top:1rem; padding:.6rem 1rem; border-radius:8px; border:none; background:var(--plum); color:var(--cream); cursor:pointer; }
